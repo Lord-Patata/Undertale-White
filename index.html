@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undertale White - Webpage</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/QjpjgQz3/imagen.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: 'VT323', 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .logo-container {
+            background-color: #000000;
+            border-top: 3px solid #cccccc;
+            border-bottom: 3px solid #cccccc;
+            padding: 15px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container img {
+            max-width: 100%;
+            height: auto;
+            max-height: 220px;
+            filter: grayscale(100%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #cccccc;
+            padding-bottom: 12px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        nav button {
+            background: #2b2b2b;
+            border: 3px solid #cccccc;
+            color: #ffffff;
+            font-family: 'VT323', 'Courier New', Courier, monospace;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 6px 22px;
+            transition: background-color 0.2s, color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        nav button:hover {
+            background-color: #888888;
+            color: #1a1a1a;
+        }
+
+        nav button.active {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border-color: #ffffff;
+        }
+
+        .heart-icon {
+            width: 20px;
+            height: 20px;
+            display: none;
+            vertical-align: middle;
+            image-rendering: pixelated;
+            filter: grayscale(100%);
+        }
+
+        nav button.active .heart-icon {
+            display: inline-block;
+            filter: brightness(0);
+        }
+
+        main {
+            width: 100%;
+            max-width: 800px;
+            border: 6px solid #cccccc;
+            padding: 30px;
+            background-color: #242424;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .btn-gamejolt {
+            display: inline-block;
+            background-color: #e0e0e0;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 12px 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0 30px 0;
+            border: 3px solid #ffffff;
+            transition: background-color 0.2s, color 0.2s;
+            font-family: 'VT323', monospace;
+        }
+
+        .btn-gamejolt:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .story-text {
+            white-space: pre-line;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            border-left: 5px solid #aaaaaa;
+            padding-left: 15px;
+            font-size: 1.5rem;
+            background-color: #2d2d2d;
+            padding: 15px;
+            border: 2px solid #aaaaaa;
+        }
+
+        .features-title {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #aaaaaa;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .features-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            padding-left: 35px;
+            position: relative;
+            color: #dddddd;
+            font-size: 1.4rem;
+        }
+
+        .features-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: url('https://i.ibb.co/QjpjgQz3/imagen.png') no-repeat center center;
+            background-size: contain;
+            image-rendering: pixelated;
+            filter: grayscale(100%);
+        }
+
+        .music-player-container {
+            width: 100%;
+            border: 3px solid #aaaaaa;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #2d2d2d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .player-title {
+            font-size: 1.6rem;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .song-select {
+            background-color: #383838;
+            color: #ffffff;
+            border: 2px solid #aaaaaa;
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 6px 12px;
+            width: 100%;
+            max-width: 400px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 400px;
+            height: 40px;
+            border: 2px solid #aaaaaa;
+            filter: grayscale(100%) invert(85%);
+        }
+
+        .toby-gif {
+            display: none;
+            margin-top: 10px;
+            height: 80px;
+            image-rendering: pixelated;
+            filter: grayscale(100%);
+        }
+
+        .toby-gif.playing {
+            display: block;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #aaaaaa;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .credits-list {
+            list-style: none;
+        }
+
+        .credits-list li {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border: 3px solid #aaaaaa;
+            padding: 15px;
+            background-color: #2d2d2d;
+        }
+
+        .credits-name {
+            color: #ffffff;
+            font-size: 1.7rem;
+            display: block;
+            margin-bottom: 5px;
+            text-decoration: underline;
+        }
+
+        .credits-role {
+            color: #cccccc;
+            font-size: 1.4rem;
+        }
+
+        .newsletter-container {
+            text-align: center;
+            background-color: #2d2d2d;
+            border: 3px solid #aaaaaa;
+            padding: 25px;
+            margin-top: 10px;
+        }
+
+        .btn-newsletter {
+            display: inline-block;
+            background-color: #e0e0e0;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 20px;
+            border: 3px solid #ffffff;
+            transition: background-color 0.2s, color 0.2s;
+            font-family: 'VT323', monospace;
+        }
+
+        .btn-newsletter:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        footer {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .disclaimer {
+            border: 3px solid #888888;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #cccccc;
+            font-size: 1.3rem;
+            background-color: #292929;
+            line-height: 1.4;
+        }
+
+        .disclaimer strong {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 1.2rem;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="https://ibb.co/PsWh3qfK" target="_blank">
+                <img src="https://i.ibb.co/qLgsXTPK/unde-Rtale-White-21-8-2026-1.png" alt="Undertale White Logo" border="0">
+            </a>
+        </div>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="openTab('home', this)">
+            <img src="https://i.ibb.co/QjpjgQz3/imagen.png" class="heart-icon" alt="Heart"> Home
+        </button>
+        <button class="nav-btn" onclick="openTab('credits', this)">
+            <img src="https://i.ibb.co/QjpjgQz3/imagen.png" class="heart-icon" alt="Heart"> Credits
+        </button>
+        <button class="nav-btn" onclick="openTab('newsletter', this)">
+            <img src="https://i.ibb.co/QjpjgQz3/imagen.png" class="heart-icon" alt="Heart"> Newsletter
+        </button>
+    </nav>
+
+    <main>
+        <section id="home" class="tab-content active">
+            <div style="text-align: center;">
+                <a href="https://gamejolt.com/games/undertalewhite/1093743" target="_blank" class="btn-gamejolt">
+                    See in GameJolt
+                </a>
+            </div>
+
+            <div class="story-text">
+* Mount Ebott, Year 201X.
+* Four Humans missing...
+Wren is a Child that is in a mission to find what the heck happened to monsters... and it doesn't go well...
+Some monsters Want to Kill you, Others want to protect you, What will you do? Are they Friends or Foes?
+            </div>
+
+            <h3 class="features-title">Features</h3>
+            <ul class="features-list">
+                <li>Embrace a brand-new battle system, with magic mechanics like Spells, Maintaining the classical Undertale-Like experience.</li>
+                <li>Discover new areas unseen in the original game.</li>
+                <li>U can Run.</li>
+                <li>The armors you wear appear in the overworld.</li>
+                <li>Use UnderNet to chat with your friends.</li>
+            </ul>
+
+            <div class="music-player-container">
+                <span class="player-title">♫ SOUNDTRACK PREVIEW</span>
+                <select id="songSelect" class="song-select" onchange="changeSong()">
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/4fa9yn7zwa19qqmvtu9ek/Kalt.wav?rlkey=oheuhg7p98yy3vindar9pcvgk&st=lwjv8t2c">Kalt</option>
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/6ipqwcl7ng6svf8ms4fmo/Be_Patient.mp3?rlkey=o1cihwe21exo1sz1su7bv5g46&st=0xpcdmt3">Be Patient</option>
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/6jwsmged36fz131gq0319/Hangout_Start.mp3?rlkey=2gf1gv6ad8fqdr0er39fwho4k&st=re5eajl4">Hangout Start</option>
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/todjn2c5n3ovpjjod4fxr/The_Grid.mp3?rlkey=bx641wxm16jus36y1eyz15lbo&st=12wp7ddj">The Grid</option>
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/3bv3s1glbn1nyyzj8x8n5/THE-PIPPI.mp3?rlkey=z2pp3n9pa4ijtc2u26zdzzl2x&st=l1tcrxb6">THE PIPPI</option>
+                    <option value="https://dl.dropboxusercontent.com/scl/fi/im72atl0vuyfti3kcj4o0/Segregation.wav?rlkey=6a35yyojyqhsxq45tb5gjpz7c&st=efyd9f1g">Segregation</option>
+                </select>
+                
+                <audio id="audioPlayer" controls src="https://dl.dropboxusercontent.com/scl/fi/4fa9yn7zwa19qqmvtu9ek/Kalt.wav?rlkey=oheuhg7p98yy3vindar9pcvgk&st=lwjv8t2c">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <img id="tobyGif" class="toby-gif" src="https://i.ibb.co/GfFYMry8/toby-fox-maracas.gif" alt="toby fox maracas">
+            </div>
+        </section>
+
+        <section id="credits" class="tab-content">
+            <h2 class="section-title">Development Team</h2>
+            <ul class="credits-list">
+                <li>
+                    <strong class="credits-name">Lord_Patata</strong>
+                    <span class="credits-role">Director, Writer, Composer, Programmer, and Lead Artist.</span>
+                </li>
+                <li>
+                    <strong class="credits-name">Alex-Z</strong>
+                    <span class="credits-role">Writing Assistant, Artist, and Programmer.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="newsletter" class="tab-content">
+            <h2 class="section-title">Latest Newsletter</h2>
+            <div class="newsletter-container">
+                <p style="color: #e0e0e0;">* Read the latest updates on Undertale White development directly on Google Docs!</p>
+                <a href="https://docs.google.com/document/d/1cMdSthXy6YUVKYXz4feigHIFCzBsnUsa2NzE1m1puYE/edit?usp=sharing" target="_blank" class="btn-newsletter">
+                    Read Newsletter #1 (Google Doc)
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="disclaimer">
+            <p><strong>NOTICE:</strong> This website and game are an unofficial <strong>FAN-GAME</strong>.</p>
+            <p>This project must not be confused with an official work by Toby Fox.</p>
+            <p><strong>UNDERTALE® is owned by Toby Fox.</strong> All rights reserved.</p>
+        </div>
+        <p class="copyright">Undertale White Fan-Game &copy; 2026</p>
+    </footer>
+
+    <script>
+        function openTab(tabName, element) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            element.classList.add('active');
+        }
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const songSelect = document.getElementById('songSelect');
+        const tobyGif = document.getElementById('tobyGif');
+
+        function changeSong() {
+            const selectedSong = songSelect.value;
+            audioPlayer.src = selectedSong;
+            audioPlayer.play();
+        }
+
+        audioPlayer.addEventListener('play', () => {
+            tobyGif.classList.add('playing');
+        });
+
+        audioPlayer.addEventListener('pause', () => {
+            tobyGif.classList.remove('playing');
+        });
+
+        audioPlayer.addEventListener('ended', () => {
+            tobyGif.classList.remove('playing');
+        });
+    </script>
+</body>
+</html>
